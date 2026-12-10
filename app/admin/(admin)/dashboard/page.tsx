@@ -4,6 +4,9 @@ import Contact from "@/lib/models/Contact";
 import Blog from "@/lib/models/Blog";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 interface StatCard {
   label: string;
   value: number;
@@ -123,7 +126,6 @@ export default async function DashboardPage() {
 
       {/* Two Columns */}
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
-
         {/* Recent Contacts */}
         <div className="bg-[#0d1f40]/70 border border-blue-800/30 rounded-xl overflow-hidden">
           <div className="px-6 py-4 border-b border-blue-800/30 flex items-center justify-between">
@@ -184,7 +186,6 @@ export default async function DashboardPage() {
             )}
           </div>
         </div>
-
       </div>
     </div>
   );
