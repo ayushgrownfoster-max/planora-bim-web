@@ -117,7 +117,7 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-primary bg-primary/10 border border-primary/25 rounded-full flex items-center gap-1.5 self-start">
                 <span className="inline-block w-1.5 h-1.5 bg-primary rounded-full animate-ping" />
-                High-Precision BIM Digital Twins
+                High-Precision BIM MODELS
               </span>
               <span className="text-[10px] font-mono text-secondary uppercase tracking-wider opacity-60">
                 v2.4 Core Engine Active

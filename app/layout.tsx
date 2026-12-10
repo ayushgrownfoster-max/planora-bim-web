@@ -58,7 +58,7 @@ export default function RootLayout({
                 Services
               </Link>
               <Link href="/blog" className="text-xs font-mono uppercase tracking-wider text-on-surface-variant hover:text-electric-blue transition-colors">
-                Technical Blog
+                Blogs
               </Link>
               <Link
                 href="/contact"

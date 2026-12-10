@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -70,17 +71,17 @@ export default function ContactPage() {
             </p>
           </div>
 
-          {/* Header Right Placeholder Image Box */}
-          <div className="w-full md:w-[480px] h-48 rounded-lg border border-outline-variant bg-surface-container overflow-hidden shrink-0 shadow-sm relative group flex items-center justify-center">
-            <img
-              src="/images/contact-page-image.webp"
-              alt="Initiate Coordination Map View Blueprint Placeholder"
-              className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 ease-in-out"
+          {/* Header Right Image Box */}
+          <div className="w-full md:w-[440px] aspect-video rounded-lg border border-outline-variant bg-surface-container overflow-hidden shrink-0 shadow-sm relative group">
+            <Image
+              src="/images/contact-architecture-design.jpg"
+              alt="Complex Parametric Architectural and BIM Structural Design"
+              fill
+              sizes="(max-width: 768px) 100vw, 440px"
+              priority
+              className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-in-out"
             />
-            <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent pointer-events-none mix-blend-overlay" />
-            <div className="absolute font-mono text-[9px] uppercase text-on-surface-variant tracking-wider pointer-events-none bg-surface-container-lowest/80 px-2 py-1 rounded border border-outline-variant/40">
-              [ Find Us ]
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent pointer-events-none mix-blend-overlay" />
           </div>
 
         </div>
@@ -209,22 +210,7 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Info Box 2 - Coordinate Systems */}
-            <div className="bg-surface-container/85 backdrop-blur-sm border border-outline-variant rounded-lg p-6 flex flex-col gap-4 font-mono text-[11px]">
-              <span className="text-[10px] font-mono text-electric-blue uppercase">Coordinate Systems</span>
-              <div className="flex justify-between">
-                <span className="text-secondary font-bold">IFC VALIDATION:</span>
-                <span>IFC2x3, IFC4, IFC4.3</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-secondary font-bold">TOLERANCE:</span>
-                <span>±0.001m (Engine Limit)</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-secondary font-bold">GRID SNAPPING:</span>
-                <span>4px / 0.25m Baseline</span>
-              </div>
-            </div>
+
 
           </div>
 
