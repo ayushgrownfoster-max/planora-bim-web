@@ -1,8 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityServerFetch } from "@/sanity/lib/fetch";
 import { CATEGORIES_QUERY, POSTS_QUERY } from "@/sanity/lib/queries";
 import BlogCatalog from "./_components/BlogCatalog";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Technical Engineering Blog",
@@ -11,9 +13,9 @@ export const metadata: Metadata = {
 };
 
 export default async function BlogPage() {
-  const [{ data: posts }, { data: categories }] = await Promise.all([
-    sanityFetch({ query: POSTS_QUERY, stega: false }),
-    sanityFetch({ query: CATEGORIES_QUERY, stega: false }),
+  const [posts, categories] = await Promise.all([
+    sanityServerFetch({ query: POSTS_QUERY }),
+    sanityServerFetch({ query: CATEGORIES_QUERY }),
   ]);
 
   return (

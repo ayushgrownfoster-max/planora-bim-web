@@ -31,5 +31,5 @@
     "**/*.mts",
     "sanity.types.ts"
   ],
-  "exclude": ["node_modules", "studio", "planora-bim-web-main"]
+  "exclude": ["node_modules", "planora-bim-web-main"]
 }

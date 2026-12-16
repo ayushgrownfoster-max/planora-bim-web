@@ -392,7 +392,7 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint;
 
-// Source: ../sanity/lib/queries.ts
+// Source: sanity/lib/queries.ts
 // Variable: POSTS_QUERY
 // Query: *[_type == "post" && defined(slug.current)]  | order(featured desc, publishedAt desc, _createdAt desc) {    _id,    title,    "slug": slug.current,    excerpt,    publishedAt,    readTime,    featured,    tags,    "wordCount": length(string::split(pt::text(body), " ")),    mainImage {        asset->{    _id,    url,    metadata {      lqip,      dimensions {        width,        height      }    }  },  alt,  caption,  hotspot,  crop    },    category->{      _id,      title,      "slug": slug.current    },    author->{      _id,      name,      role,      image {          asset->{    _id,    url,    metadata {      lqip,      dimensions {        width,        height      }    }  },  alt,  caption,  hotspot,  crop      }    }  }
 export type POSTS_QUERY_RESULT = Array<{
@@ -451,7 +451,7 @@ export type POSTS_QUERY_RESULT = Array<{
   } | null;
 }>;
 
-// Source: ../sanity/lib/queries.ts
+// Source: sanity/lib/queries.ts
 // Variable: CATEGORIES_QUERY
 // Query: *[_type == "category"] | order(title asc) {    _id,    title,    "slug": slug.current,    description  }
 export type CATEGORIES_QUERY_RESULT = Array<{
@@ -461,14 +461,14 @@ export type CATEGORIES_QUERY_RESULT = Array<{
   description: string | null;
 }>;
 
-// Source: ../sanity/lib/queries.ts
+// Source: sanity/lib/queries.ts
 // Variable: POST_SLUGS_QUERY
 // Query: *[_type == "post" && defined(slug.current)] {    "slug": slug.current  }
 export type POST_SLUGS_QUERY_RESULT = Array<{
   slug: string;
 }>;
 
-// Source: ../sanity/lib/queries.ts
+// Source: sanity/lib/queries.ts
 // Variable: POST_BY_SLUG_QUERY
 // Query: *[_type == "post" && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    excerpt,    publishedAt,    _updatedAt,    readTime,    featured,    tags,    "wordCount": length(string::split(pt::text(body), " ")),    technicalSpecs[] {      _key,      label,      value    },    mainImage {        asset->{    _id,    url,    metadata {      lqip,      dimensions {        width,        height      }    }  },  alt,  caption,  hotspot,  crop    },    category->{      _id,      title,      "slug": slug.current    },    author->{      _id,      name,      role,      bio,      image {          asset->{    _id,    url,    metadata {      lqip,      dimensions {        width,        height      }    }  },  alt,  caption,  hotspot,  crop      }    },    body[] {      ...,      markDefs[] {        ...,        _type == "internalPostLink" => {          ...,          "slug": reference->slug.current,          "title": reference->title        }      },      _type == "pteImage" => {        _key,        _type,        alt,        caption,        image {            asset->{    _id,    url,    metadata {      lqip,      dimensions {        width,        height      }    }  },  alt,  caption,  hotspot,  crop        }      },      _type == "callout" => {        _key,        _type,        tone,        title,        content      },      _type == "codeSnippet" => {        _key,        _type,        filename,        language,        code      },      _type == "specTable" => {        _key,        _type,        title,        rows[] {          _key,          label,          value        }      }    },    "relatedPosts": *[      _type == "post" &&      _id != ^._id &&      defined(slug.current) &&      category._ref == ^.category._ref    ] | order(publishedAt desc)[0...2] {      _id,      title,      "slug": slug.current,      excerpt,      publishedAt,      category->{        title      },      author->{        name      }    }  }
 export type POST_BY_SLUG_QUERY_RESULT = {
@@ -636,7 +636,7 @@ export type POST_BY_SLUG_QUERY_RESULT = {
   }>;
 } | null;
 
-// Source: ../sanity/lib/queries.ts
+// Source: sanity/lib/queries.ts
 // Variable: POST_METADATA_QUERY
 // Query: *[_type == "post" && slug.current == $slug][0] {    "title": coalesce(seo.title, title),    "description": coalesce(seo.description, excerpt, ""),    "ogImage": coalesce(seo.image, mainImage) {      asset->{        _id,        url      },      alt    },    "noIndex": seo.noIndex == true  }
 export type POST_METADATA_QUERY_RESULT = {
@@ -661,7 +661,7 @@ export type POST_METADATA_QUERY_RESULT = {
   noIndex: boolean | false;
 } | null;
 
-// Source: ../sanity/lib/queries.ts
+// Source: sanity/lib/queries.ts
 // Variable: SITEMAP_QUERY
 // Query: *[_type == "post" && defined(slug.current) && seo.noIndex != true] {    "slug": slug.current,    _updatedAt  }
 export type SITEMAP_QUERY_RESULT = Array<{

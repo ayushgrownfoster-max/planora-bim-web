@@ -12,7 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    "studio/**",
     "planora-bim-web-main/**",
     "sanity.types.ts",
   ]),

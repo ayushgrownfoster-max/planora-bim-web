@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "studio": "npm --prefix studio run dev",
-    "typegen": "npm --prefix studio run typegen"
+    "typegen": "sanity schemas extract --force && sanity typegen generate"
   },
   "dependencies": {
+    "@sanity/icons": "^5.4.1",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^6.24.0",
     "@tiptap/extension-character-count": "^3.28.0",
     "@tiptap/extension-image": "^3.28.0",
     "@tiptap/extension-link": "^3.28.0",
@@ -27,7 +28,9 @@
     "next": "16.2.10",
     "next-sanity": "^13.5.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sanity": "^6.24.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

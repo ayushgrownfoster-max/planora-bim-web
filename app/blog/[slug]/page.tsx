@@ -3,39 +3,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { SanityImageSource } from "@sanity/image-url";
-import { client } from "@/sanity/lib/client";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityServerFetch } from "@/sanity/lib/fetch";
 import { urlFor } from "@/sanity/lib/image";
 import {
   POST_BY_SLUG_QUERY,
   POST_METADATA_QUERY,
-  POST_SLUGS_QUERY,
 } from "@/sanity/lib/queries";
 import { SanityImage } from "../_components/SanityImage";
 import { BlogPortableText } from "../_components/BlogPortableText";
+
+export const dynamic = "force-dynamic";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  const slugs = await client
-    .withConfig({ useCdn: false, perspective: "published" })
-    .fetch(POST_SLUGS_QUERY);
-
-  return (slugs ?? [])
-    .filter((entry): entry is { slug: string } => Boolean(entry.slug))
-    .map((entry) => ({ slug: entry.slug }));
-}
-
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { data } = await sanityFetch({
+  const data = await sanityServerFetch({
     query: POST_METADATA_QUERY,
     params: { slug },
-    stega: false,
   });
 
   if (!data) {
@@ -94,7 +83,7 @@ function estimateReadTime(readTime?: number | null, wordCount?: number): number 
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const { data: post } = await sanityFetch({
+  const post = await sanityServerFetch({
     query: POST_BY_SLUG_QUERY,
     params: { slug },
   });

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { client } from "@/sanity/lib/client";
+import { sanityServerFetch } from "@/sanity/lib/fetch";
 import { SITEMAP_QUERY } from "@/sanity/lib/queries";
+
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl =
@@ -17,9 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   try {
-    const posts = await client
-      .withConfig({ useCdn: false, perspective: "published" })
-      .fetch(SITEMAP_QUERY);
+    const posts = await sanityServerFetch({ query: SITEMAP_QUERY });
 
     const postRoutes: MetadataRoute.Sitemap = (posts ?? [])
       .filter((post): post is { slug: string; _updatedAt: string } =>
