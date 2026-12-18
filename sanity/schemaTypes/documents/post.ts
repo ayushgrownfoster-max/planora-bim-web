@@ -81,6 +81,7 @@ export const post = defineType({
       title: 'Cover Image',
       type: 'image',
       group: 'content',
+      description: 'Recommended size: 1080 × 540 px (2:1 ratio) so cards and headers align with zero cropping.',
       options: {
         hotspot: true,
       },

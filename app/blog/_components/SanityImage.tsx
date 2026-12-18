@@ -25,6 +25,7 @@ interface SanityImageProps {
   alt?: string;
   width?: number;
   height?: number;
+  fit?: "crop" | "clip" | "max";
   className?: string;
   priority?: boolean;
   sizes?: string;
@@ -35,6 +36,7 @@ export function SanityImage({
   alt,
   width = 1200,
   height,
+  fit,
   className,
   priority = false,
   sizes = "(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1080px",
@@ -46,12 +48,14 @@ export function SanityImage({
     height ||
     (dims?.width && dims?.height
       ? Math.round((width * dims.height) / dims.width)
-      : Math.round(width / 1.6));
+      : Math.round(width / 2));
+
+  const fitMode = fit ?? (height ? "crop" : "max");
 
   const src = urlFor(value as SanityImageSource)
     .width(width)
     .height(computedHeight)
-    .fit("crop")
+    .fit(fitMode)
     .auto("format")
     .url();
 

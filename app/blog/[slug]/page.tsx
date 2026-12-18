@@ -221,14 +221,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         {/* Cover Image */}
         {post.mainImage?.asset && (
           <figure className="rounded-lg border border-outline-variant bg-surface-container-lowest overflow-hidden">
-            <div className="max-h-[540px] overflow-hidden bg-surface-container">
+            <div className="w-full aspect-[2/1] overflow-hidden bg-surface-container">
               <SanityImage
                 value={post.mainImage}
                 alt={post.mainImage.alt || post.title || ""}
-                width={1440}
-                height={720}
+                width={1080}
+                height={540}
                 priority
-                className="w-full h-auto max-h-[540px] object-cover"
+                sizes="(max-width: 1440px) 100vw, 1392px"
+                className="w-full h-full object-cover"
               />
             </div>
             {post.mainImage.caption && (

@@ -67,6 +67,7 @@ export default function BlogCatalog({ posts, categories }: BlogCatalogProps) {
   const gridPosts = featuredPost
     ? filteredPosts.filter((p) => p._id !== featuredPost._id)
     : filteredPosts;
+  const hasAnyGridImages = gridPosts.some((p) => Boolean(p.mainImage?.asset));
 
   return (
     <div className="flex flex-col gap-10">
@@ -131,20 +132,23 @@ export default function BlogCatalog({ posts, categories }: BlogCatalogProps) {
       {featuredPost && featuredPost.slug && (
         <Link
           href={`/blog/${featuredPost.slug}`}
-          className="group bg-surface-container-lowest/95 backdrop-blur-sm border border-outline-variant hover:border-electric-blue transition-colors duration-300 rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+          className="group bg-surface-container-lowest/95 backdrop-blur-sm border border-outline-variant hover:border-electric-blue transition-colors duration-300 rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
         >
-          <div className="lg:col-span-6 bg-surface-container relative min-h-[240px] lg:min-h-[320px] border-b lg:border-b-0 lg:border-r border-outline-variant overflow-hidden">
+          <div className="lg:col-span-7 bg-surface-container flex items-center justify-center border-b lg:border-b-0 lg:border-r border-outline-variant overflow-hidden">
             {featuredPost.mainImage?.asset ? (
-              <SanityImage
-                value={featuredPost.mainImage}
-                alt={featuredPost.mainImage.alt || featuredPost.title || ""}
-                width={900}
-                height={560}
-                priority
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
-              />
+              <div className="w-full aspect-[2/1] overflow-hidden bg-surface-container">
+                <SanityImage
+                  value={featuredPost.mainImage}
+                  alt={featuredPost.mainImage.alt || featuredPost.title || ""}
+                  width={1080}
+                  height={540}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+              </div>
             ) : (
-              <div className="w-full h-full min-h-[240px] flex flex-col items-center justify-center p-8 bg-[#10141d] text-slate-300 relative">
+              <div className="w-full aspect-[2/1] flex flex-col items-center justify-center p-8 bg-[#10141d] text-slate-300 relative">
                 <div
                   className="absolute inset-0 opacity-15"
                   style={{
@@ -160,7 +164,7 @@ export default function BlogCatalog({ posts, categories }: BlogCatalogProps) {
             )}
           </div>
 
-          <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="flex flex-col gap-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -228,17 +232,32 @@ export default function BlogCatalog({ posts, categories }: BlogCatalogProps) {
                 className="group bg-surface-container-lowest/90 backdrop-blur-sm border border-outline-variant hover:border-electric-blue transition-colors duration-300 rounded-lg overflow-hidden flex flex-col justify-between"
               >
                 <Link href={href} className="flex flex-col flex-1">
-                  {post.mainImage?.asset && (
-                    <div className="w-full h-52 bg-surface-container border-b border-outline-variant overflow-hidden">
+                  {post.mainImage?.asset ? (
+                    <div className="w-full aspect-[2/1] bg-surface-container border-b border-outline-variant overflow-hidden">
                       <SanityImage
                         value={post.mainImage}
                         alt={post.mainImage.alt || post.title || ""}
-                        width={760}
-                        height={420}
+                        width={1080}
+                        height={540}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </div>
-                  )}
+                  ) : hasAnyGridImages ? (
+                    <div className="w-full aspect-[2/1] bg-[#10141d] border-b border-outline-variant overflow-hidden relative flex items-center justify-center p-6">
+                      <div
+                        className="absolute inset-0 opacity-15"
+                        style={{
+                          backgroundImage:
+                            "linear-gradient(to right, #4a88ff 1px, transparent 1px), linear-gradient(to bottom, #4a88ff 1px, transparent 1px)",
+                          backgroundSize: "20px 20px",
+                        }}
+                      />
+                      <span className="relative z-10 text-[10px] font-mono uppercase tracking-widest text-electric-blue border border-electric-blue/30 bg-electric-blue/10 px-2.5 py-1 rounded">
+                        {post.category?.title || "Technical Brief"}
+                      </span>
+                    </div>
+                  ) : null}
 
                   <div className="p-6 flex flex-col gap-3 flex-1">
                     <div className="flex items-center justify-between gap-2">
